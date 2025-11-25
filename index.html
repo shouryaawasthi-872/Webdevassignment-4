@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prompt Quizzer</title>
+</head>
+<body>
+  <h1>Open Console to Play the Quiz</h1>
+
+  <script>
+    // Your JS Code
+    const quizQuestions = [
+      { question: "Which us the largest planet in the solar system?", answer: "Jupiter" },
+      { question: "what is the capital of India?", answer: "New Delhi" },
+      { question: "What is the full form of CPU?", answer: "Central Processing Unit" },
+      { question: "What is the chemical symbol for water?", answer: "H2O" },
+    ];
+
+    function runQuiz() {
+      let score = 0;
+      alert("Welcome to the Prompt Quizzer! Click OK to start.");
+
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const currentQuestion = quizQuestions[i];
+        const userAnswer = prompt(currentQuestion.question);
+
+        if (userAnswer === null) {
+          alert("Quiz cancelled. Your current score is " + score + " out of " + quizQuestions.length + ".");
+          return;
+        }
+
+        const normalizedUserAnswer = userAnswer.toLowerCase().trim();
+        const normalizedCorrectAnswer = currentQuestion.answer.toLowerCase().trim();
+
+        if (normalizedUserAnswer === normalizedCorrectAnswer) {
+          score++;
+          alert("Correct!");
+        } else {
+          alert("Wrong! The correct answer was: " + currentQuestion.answer);
+        }
+      }
+
+      alert("Quiz Over! Your final score is " + score + " out of " + quizQuestions.length + ".");
+    }
+
+    runQuiz();
+  </script>
+</body>
+</html>
